@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할일 목록</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>할일 목록</h1>
+      <p class="subtitle">백엔드 API로 할일을 관리하세요</p>
+    </header>
+
+    <p class="error-message hidden" id="errorMessage"></p>
+
+    <form class="add-form" id="addForm">
+      <input
+        type="text"
+        id="todoInput"
+        class="todo-input"
+        placeholder="새 할일을 입력하세요..."
+        autocomplete="off"
+        maxlength="200"
+      >
+      <button type="submit" class="btn btn-add">추가</button>
+    </form>
+
+    <div class="stats" id="stats">
+      <span id="todoCount">0개의 할일</span>
+    </div>
+
+    <div class="bulk-actions hidden" id="bulkActions">
+      <span class="selected-count" id="selectedCount">0개 선택됨</span>
+      <button type="button" class="btn btn-delete-selected" id="deleteSelectedBtn">선택 삭제</button>
+    </div>
+
+    <ul class="todo-list" id="todoList"></ul>
+
+    <p class="empty-message" id="emptyMessage">할일이 없습니다. 새 할일을 추가해보세요!</p>
+  </div>
+
+  <div class="modal-overlay hidden" id="deleteModal">
+    <div class="modal">
+      <p class="modal-message">선택한 할일을 삭제하시겠습니까?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-confirm" id="confirmDeleteBtn">예</button>
+        <button type="button" class="btn btn-cancel" id="cancelDeleteBtn">아니오</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
